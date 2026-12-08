@@ -33,21 +33,26 @@ add_compile_options(
   $<$<CXX_COMPILER_ID:MSVC>:/source-charset:utf-8>
   $<$<CXX_COMPILER_ID:MSVC>:/wd4251>
   # GNU,Clang,AppleClang
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wextra>
-  $<$<CXX_COMPILER_ID:GNU>:-Werror>
-  $<$<CXX_COMPILER_ID:GNU>:-pedantic-errors>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wfloat-equal>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wshadow>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wcast-qual>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wnon-virtual-dtor>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wold-style-cast>
-  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Woverloaded-virtual>
-  $<$<CXX_COMPILER_ID:GNU>:-Wswitch-default>
-  $<$<CXX_COMPILER_ID:GNU>:-Wsign-promo>
-  $<$<CXX_COMPILER_ID:GNU>:-Wsuggest-override>
-  $<$<CXX_COMPILER_ID:GNU>:-Wextra-semi>
+  $<$<CXX_COMPILER_ID:GNU>:-Werror> # 将警告视为错误
+  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall> # 开启常用警告
+  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wextra> # 比-Wall更严格的警告
+  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wfloat-equal> # 浮点数比较警告
+  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wnon-virtual-dtor> # 警告具有虚函数的类没有虚析构函数
+  $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Woverloaded-virtual> # 警告派生类函数隐藏基类中的虚函数重载
+  $<$<CXX_COMPILER_ID:GNU>:-Wswitch-default> # 警告 switch 语句中缺少 default 标签
+  $<$<CXX_COMPILER_ID:GNU>:-Wsign-promo> # 警告隐式类型转换可能会改变符号
+  $<$<CXX_COMPILER_ID:GNU>:-Wextra-semi> # 警告多余的分号
 )
+if (NOT MYFRAME_ENABLE_PYBIND)
+  # 添加该编译选项会导致swig代码编译失败
+  add_compile_options(
+    $<$<CXX_COMPILER_ID:GNU>:-pedantic-errors> # 要求编译器严格遵守 ISO C++ 标准，对使用标准不允许的扩展进行错误处理。
+    $<$<CXX_COMPILER_ID:GNU>:-Wsuggest-override> # 建议派生类重写虚函数时显式使用 override
+    $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wshadow> # 警告变量名称遮蔽外层作用域的变量
+    $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wcast-qual> # 警告通过类型转换移除对象的 const 或 volatile 限定符
+    $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wold-style-cast> # 警告使用 C 风格类型转换
+  )
+endif()
 if (MYFRAME_ENABLE_ASAN)
   add_compile_options(
     $<$<AND:$<CXX_COMPILER_ID:GNU,Clang,AppleClang>,$<CONFIG:Debug>>:-fsanitize=address,undefined>
