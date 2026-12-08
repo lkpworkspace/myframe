@@ -2,15 +2,15 @@
   "name": "myframe",
   "environment": [
     {
-      "name": "PATH",
-      "value": "${PATH}"
+      "name": "MYPM_CMAKE_COMMAND",
+      "value": "cmake"
     }
   ],
   "cmakePreset": "Release",
   "scripts": {
-    "build": "cmake --preset ${cmakePreset} && cmake --build --preset ${cmakePreset}",
-    "buildLocal3rd": "cmake -S 3rd -B .mypm/build_3rd -DCMAKE_INSTALL_PREFIX=.mypm/install -DMYFRAME_ENABLE_PYBIND=ON && cmake --build .mypm/build_3rd -j --config Release",
-    "buildLocal": "cmake --preset ReleaseLocal && cmake --build --preset ReleaseLocal"
+    "build": "$env{MYPM_CMAKE_COMMAND} --preset ${cmakePreset} && $env{MYPM_CMAKE_COMMAND} --build --preset ${cmakePreset}",
+    "buildLocal3rd": "$env{MYPM_CMAKE_COMMAND} -S 3rd -B .mypm/build_3rd -DCMAKE_INSTALL_PREFIX=.mypm/install -DMYFRAME_ENABLE_PYBIND=ON && $env{MYPM_CMAKE_COMMAND} --build .mypm/build_3rd -j --config Release",
+    "buildLocal": "$env{MYPM_CMAKE_COMMAND} --preset ReleaseLocal && $env{MYPM_CMAKE_COMMAND} --build --preset ReleaseLocal"
   },
   "dependencies": {
     "jsoncpp": {
