@@ -6,9 +6,11 @@
       "value": "${PATH}"
     }
   ],
-  "cmakePreset":"Release",
+  "cmakePreset": "Release",
   "scripts": {
-    "build": "cmake --preset ${cmakePreset} && cmake --build --preset ${cmakePreset}"
+    "build": "cmake --preset ${cmakePreset} && cmake --build --preset ${cmakePreset}",
+    "buildLocal3rd": "cmake -S 3rd -B .mypm/build_3rd -DCMAKE_INSTALL_PREFIX=.mypm/install -DMYFRAME_ENABLE_PYBIND=ON && cmake --build .mypm/build_3rd -j --config Release",
+    "buildLocal": "cmake --preset ReleaseLocal && cmake --build --preset ReleaseLocal"
   },
   "dependencies": {
     "jsoncpp": {
