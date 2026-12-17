@@ -1,0 +1,40 @@
+
+name: Linux
+
+on:
+  push:
+    branches:
+      - master
+      - dev
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Linux
+    runs-on: ubuntu24.04-host
+
+    steps:
+      # 检出源码
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      # 设置mypm
+      - name: Setup mypm
+        uses: self:likepeng/mypm@main
+
+      # 安装依赖
+      - name: Install dependencies
+        run: |
+          mypm install
+
+      # 构建
+      - name: Build
+        run: |
+          mypm run build
+
+      # 打包
+      - name: Package
+        run: |
+          mypm pack
