@@ -6,6 +6,8 @@ on:
     branches:
       - master
       - dev
+    tags:
+      - 'v*'
   workflow_dispatch:
 
 jobs:
@@ -38,3 +40,33 @@ jobs:
       - name: Package
         run: |
           mypm pack
+
+      # 上传构建产物
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: myframe-${{ runner.os }}-${{ runner.arch }}
+          path: |
+            .mypm/pack/Release/
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    name: Attach artifacts to release
+    needs: build
+    if: startsWith(gitea.ref, 'refs/tags/v')
+    runs-on: ubuntu24.04-host
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: myframe-${{ runner.os }}-${{ runner.arch }}
+          path: artifact
+      - name: Package Release
+        run: |
+          mkdir -p release
+          tar czvf release/myframe-${{ runner.os }}-${{ runner.arch }}.tar.gz -C artifact .
+      - name: Upload to release
+        run: |
+          tea release upload "${GITHUB_REF_NAME}" release/* --repo "${GITHUB_REPOSITORY}" --clobber
