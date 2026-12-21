@@ -12,11 +12,6 @@ actor基于消息驱动,actor之间可以进行消息传递;
 worker自驱动，可以通过消息与actor交互;  
 适用于构建中大型项目.  
 
-## github构建
-* [github ci linux](.github/workflows/linux.yml)
-* [github ci windows](.github/workflows/windows.yml)
-* [github ci macOS](.github/workflows/macos.yml)
-
 ## 快速本地构建
 ```sh
 # 安装依赖

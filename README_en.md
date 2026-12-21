@@ -13,12 +13,6 @@ Actors are message-driven and can exchange messages with one another.
 Workers are self-driven and can interact with actors through messages.  
 It is suitable for building medium- to large-scale projects.
 
-## GitHub Builds
-
-* [GitHub CI: Linux](.github/workflows/linux.yml)
-* [GitHub CI: Windows](.github/workflows/windows.yml)
-* [GitHub CI: macOS](.github/workflows/macos.yml)
-
 ## Quick Local Build
 
 ```sh
